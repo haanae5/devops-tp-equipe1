@@ -14,7 +14,8 @@ RUN useradd --create-home appuser
 
 COPY --from=builder /install /usr/local
 
-RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && rm -rf /usr/local/lib/python3.11/ensurepip
 
 COPY app.py .
 
