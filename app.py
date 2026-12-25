@@ -28,5 +28,11 @@ def mark_done(task_id):
 @app.route('/metrics')
 def metrics():
     return generate_latest(), 200, {'Content-Type': CONTENT_TYPE_LATEST}
+@app.route("/about")
+def about():
+    return {
+        "name": "TP DevOps Equipe 1",
+        "version": "1.0.0"
+    }
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)
