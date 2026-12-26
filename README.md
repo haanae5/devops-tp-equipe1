@@ -1,65 +1,177 @@
-# DevOps TP – Application CI/CD
-
-## Project Overview
-
-This project demonstrates the implementation of a DevOps workflow for a Python application. It integrates automated testing, code quality checks, and security scanning using GitHub Actions.
-
-## CI Pipeline Status
+# DevOps TP – Équipe 1
 
 ![CI Pipeline](https://github.com/haanae5/devops-tp-equipe1/actions/workflows/ci.yml/badge.svg?branch=develop)
 
-## CI Pipeline Architecture
+## 1. Présentation du projet
 
-The pipeline is automatically executed through GitHub Actions. It contains two main jobs:
+Ce projet consiste à mettre en place une chaîne DevOps complète pour une application Python Flask de gestion des tâches.
+
+Il intègre le développement collaboratif, les tests automatisés, la sécurité, la conteneurisation, l'infrastructure as Code et la supervision.
+
+## 2. Membres de l'équipe
+
+| Étudiant | GitHub | Rôle |
+|---|---|---|
+| A | haanae5 | Capitaine, développement et coordination |
+| B | Marwane-cyber | Docker et conteneurisation |
+| C | hibatouun | CI/CD et sécurité |
+| D | Rabie-dev621 | Terraform et déploiement |
+
+## 3. Technologies utilisées
+
+- Python et Flask
+- Git et GitHub
+- GitHub Actions
+- Docker et Docker Compose
+- Terraform
+- Prometheus
+- Ruff et Pytest
+- Bandit, pip-audit, Gitleaks et Trivy
+- GitHub Container Registry (GHCR)
+
+## 4. Installation du projet
+
+```bash
+git clone https://github.com/haanae5/devops-tp-equipe1.git
+cd devops-tp-equipe1
+```
+
+Création de l'environnement virtuel sous Windows :
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+Installation des dépendances :
+
+```bash
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+```
+
+Lancement de l'application :
+
+```bash
+python app.py
+```
+
+## 5. Endpoints de l'application
+
+| Méthode | Endpoint | Description |
+|---|---|---|
+| GET | /health | Vérification de l'état du service |
+| GET | /tasks | Liste des tâches |
+| POST | /tasks | Création d'une tâche |
+| PUT | /tasks/{id}/done | Marquer une tâche comme terminée |
+| GET | /metrics | Métriques Prometheus |
+| GET | /about | Informations et version de l'application |
+
+## 6. Tests et qualité du code
+
+```bash
+ruff check .
+pytest --cov=app --cov-fail-under=70
+```
+
+Résultats obtenus lors des tests locaux :
+
+- 6 tests unitaires réussis.
+- Couverture du code : 97 %.
+- Seuil minimum exigé : 70 %.
+
+## 7. Sécurité
+
+```bash
+bandit -r app.py
+pip-audit -r requirements.txt
+```
+
+| Outil | Fonction |
+|---|---|
+| Bandit | Analyse de sécurité du code Python |
+| pip-audit | Détection des dépendances vulnérables |
+| Gitleaks | Détection des secrets exposés |
+| Trivy | Analyse des vulnérabilités du projet et des images Docker |
+
+## 8. Pipeline CI/CD
+
+La pipeline GitHub Actions automatise les contrôles de qualité, les tests, les analyses de sécurité, la construction de l'image Docker et la validation Terraform.
 
 ```mermaid
 flowchart TD
-    A[Push or Pull Request] --> B[GitHub Actions]
-    B --> C[Quality Job]
-    B --> D[Security Job]
-
-    C --> E[Ruff]
-    C --> F[Pytest + Coverage]
-    C --> G[Bandit]
-    C --> H[pip-audit]
-
-    D --> I[Gitleaks]
-    D --> J[Trivy]
-
-    E --> K[Pipeline Result]
-    F --> K
-    G --> K
-    H --> K
-    I --> K
-    J --> K
+    A[Push ou Pull Request] --> B[GitHub Actions]
+    B --> C[Code Quality and Tests]
+    B --> D[Security Scanning]
+    C --> E[Docker Build et Scan]
+    D --> E
+    B --> F[Validation Terraform]
+    E --> G[Publication GHCR sur main]
 ```
 
-## Pipeline Jobs
+La pipeline comprend quatre jobs principaux :
 
-### 1. Quality Job
+- Quality : Ruff, Pytest, Bandit et pip-audit.
+- Security : Gitleaks et Trivy.
+- Docker : construction, analyse et publication de l'image.
+- Terraform : formatage, initialisation et validation de l'infrastructure.
 
-This job checks the quality and reliability of the application.
+## 9. Conteneurisation
 
-| Tool | Role |
-|---|---|
-| Ruff | Detects code quality issues and style errors. |
-| Pytest | Runs automated tests with a minimum coverage of 70%. |
-| Bandit | Detects potential security issues in Python code. |
-| pip-audit | Checks Python dependencies for known vulnerabilities. |
+Construction de l'image Docker :
 
-### 2. Security Job
+```bash
+docker build -t tp-devops .
+```
 
-This job scans the repository for security risks.
+Démarrage des services :
 
-| Tool | Role |
-|---|---|
-| Gitleaks | Detects exposed secrets and sensitive information. |
-| Trivy | Scans the filesystem for HIGH and CRITICAL vulnerabilities. |
+```bash
+docker compose up -d
+```
 
-## Pipeline Execution
+Vérification des services :
 
-The pipeline runs automatically on the configured GitHub events. If a quality or security check fails, the corresponding job reports an error, helping prevent problematic changes from being integrated into the `develop` branch.
+```bash
+docker compose ps
+```
 
-## Team Contribution
+Arrêt des services :
 
-This project is developed collaboratively, with responsibilities divided between application development, infrastructure, CI/CD and security, and deployment.
+```bash
+docker compose down
+```
+
+## 10. Infrastructure as Code
+
+L'infrastructure est gérée avec Terraform.
+
+```bash
+cd infra
+terraform fmt -check -recursive
+terraform init
+terraform validate
+```
+
+## 11. Supervision
+
+Prometheus permet de collecter les métriques de l'application Flask à travers l'endpoint `/metrics` et de surveiller la disponibilité du service.
+
+## 12. Organisation Git
+
+- `main` : branche principale.
+- `develop` : branche d'intégration.
+- `feature/*` : nouvelles fonctionnalités.
+- `fix/*` : corrections.
+
+Les modifications sont intégrées à travers des Pull Requests, des revues de code et des vérifications automatisées.
+
+## 13. Version et déploiement
+
+Version prévue : **v1.0.0**.
+
+Le déploiement automatique est en cours de finalisation.
+
+## 14. Conclusion
+
+Ce projet permet de mettre en pratique les principes DevOps à travers l'automatisation, la collaboration, la sécurité, la conteneurisation et la supervision d'une application Python Flask.
