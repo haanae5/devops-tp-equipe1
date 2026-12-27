@@ -151,4 +151,3 @@ jobs:
       - if: always()
         run: terraform destroy -auto-approve
         working-directory: infra
-          exit-code: '1'
