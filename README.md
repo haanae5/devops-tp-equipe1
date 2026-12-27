@@ -175,3 +175,63 @@ Le déploiement automatique est en cours de finalisation.
 ## 14. Conclusion
 
 Ce projet permet de mettre en pratique les principes DevOps à travers l'automatisation, la collaboration, la sécurité, la conteneurisation et la supervision d'une application Python Flask.
+
+## Infrastructure as Code – Terraform
+
+### Présentation
+
+L'infrastructure de notre application Flask est gérée avec Terraform et le provider Docker.
+
+Terraform permet de créer et gérer automatiquement les ressources nécessaires au déploiement de l'application.
+
+### Structure des fichiers
+
+- `infra/main.tf` : définition des ressources Docker.
+- `infra/variables.tf` : configuration des variables.
+- `infra/outputs.tf` : affichage de l'URL de l'application.
+- `.gitignore` : exclusion des fichiers Terraform locaux.
+
+### Commandes Terraform
+
+Initialisation :
+
+`terraform init`
+
+Formatage :
+
+`terraform fmt`
+
+Validation :
+
+`terraform validate`
+
+Prévisualisation :
+
+`terraform plan -var="image=ghcr.io/haanae5/devops-tp-equipe1:latest"`
+
+Déploiement :
+
+`terraform apply -var="image=ghcr.io/haanae5/devops-tp-equipe1:latest"`
+
+Suppression :
+
+`terraform destroy -var="image=ghcr.io/haanae5/devops-tp-equipe1:latest"`
+
+### Gestion des environnements
+
+Deux environnements sont configurés avec Terraform Workspaces :
+
+- Staging : port 8080.
+- Production : port 8081.
+
+### Déploiement continu
+
+Le workflow GitHub Actions comprend un job Terraform pour vérifier l'infrastructure et un job Deploy pour automatiser le déploiement et vérifier la disponibilité de l'application avec `/health`.
+
+### Difficultés rencontrées
+
+Les principales difficultés concernent la configuration du provider Docker sous Windows, la gestion des variables Terraform, la connexion avec Docker et la gestion des environnements à travers les Workspaces.
+
+### Conclusion
+
+Terraform permet d'automatiser la création, la configuration et la suppression de l'infrastructure Docker, tout en facilitant la reproductibilité des environnements.
